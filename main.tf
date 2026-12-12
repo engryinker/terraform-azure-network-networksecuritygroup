@@ -7,10 +7,10 @@ module "network_security_group" {
   version  = "0.6.0"
   for_each = var.network_security_groups
 
-  name                = each.value.name
+  name                = local.network_security_groups_names[each.key]
   location            = var.location
   parent_id           = data.azurerm_resource_group.this.id
-  tags                = coalesce(each.value.tags, var.tags)
+  tags                = local.network_security_groups_tags[each.key]
   enable_telemetry    = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   lock                = each.value.lock
   retry               = each.value.retry
